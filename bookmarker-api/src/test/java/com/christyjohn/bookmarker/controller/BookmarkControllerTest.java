@@ -4,32 +4,30 @@ import com.christyjohn.bookmarker.entity.Bookmark;
 import com.christyjohn.bookmarker.repository.BookmarkRepository;
 import org.hamcrest.CoreMatchers;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
-
-import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureMockMvc
-@TestPropertySource(properties = {
-        "spring.datasource.url=jdbc:tc:postgresql:17-alpine:///demo",
-        "spring.jpa.properties.hibernate.jdbc.time_zone=UTC"
-})
+/*@TestPropertySource(properties = {
+        "spring.datasource.url=jdbc:tc:postgresql:17-alpine:///demo"
+})*/
 class BookmarkControllerTest {
-
     @Autowired
     private MockMvc mvc;
 
@@ -41,7 +39,6 @@ class BookmarkControllerTest {
     @BeforeEach
     void setUp() {
         bookmarkRepository.deleteAllInBatch();
-
         bookmarks = new ArrayList<>();
 
         bookmarks.add(new Bookmark(null, "SivaLabs", "https://sivalabs.in", Instant.now()));
