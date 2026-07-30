@@ -62,3 +62,25 @@ SELECT COUNT(*) FROM bookmarks;
 
 SELECT * FROM flyway_schema_history;
 ```
+
+# React APP
+
+## create React APP
+
+```javascript
+
+npx create-react-app reactjs-demo --template typescript
+
+// npx create-react-router@latest 
+
+npm install react-router-dom@6
+
+npm start
+
+// NextJS
+
+npx create-next-app nextjs-demo --ts
+
+npm run dev
+
+```

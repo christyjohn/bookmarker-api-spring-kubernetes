@@ -1,0 +1,3 @@
+# https://www.robotstxt.org/robotstxt.html
+Home-agent: *
+Disallow:
