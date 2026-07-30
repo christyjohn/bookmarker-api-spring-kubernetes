@@ -65,7 +65,22 @@ SELECT * FROM flyway_schema_history;
 
 # React APP
 
-## create React APP
+## Create React App
+
+### Our App specific instructions
+
+```javascript
+npx create-next-app bookmarker-ui-nextjs --ts
+
+cd bookmarker-ui-nextjs
+
+npm i bootstrap@5.3.8
+
+npm run dev
+```
+
+
+### General react and next app intro
 
 ```javascript
 
