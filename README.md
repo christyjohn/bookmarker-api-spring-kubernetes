@@ -36,6 +36,18 @@ docker-compose -f docker-compose.yml -f docker-compose-app.yml up -d
 docker-compose -f docker-compose.yml -f docker-compose-app.yml logs -f
 ```
 
+## Running the run.sh script
+
+```bash
+chmod +x run.sh
+
+./run.sh
+
+./run.sh stop
+
+./run.sh start_infra (start only infra components and not app) ...
+```
+
 
 ## Check data inside the docker container
 
