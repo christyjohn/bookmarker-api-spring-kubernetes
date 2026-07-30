@@ -1,9 +1,13 @@
 package com.christyjohn.bookmarker.controller;
 
+import com.christyjohn.bookmarker.dto.BookmarkDTO;
 import com.christyjohn.bookmarker.dto.BookmarksDTO;
+import com.christyjohn.bookmarker.dto.CreateBookmarkRequest;
 import com.christyjohn.bookmarker.entity.Bookmark;
 import com.christyjohn.bookmarker.service.BookmarkService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,5 +26,11 @@ public class BookmarkController {
             return bookmarkService.getBookmarks(page);
         }
         return bookmarkService.searchBookmarks(query, page);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public BookmarkDTO createBookmark(@RequestBody @Valid CreateBookmarkRequest request) {
+        return bookmarkService.createBookmark(request);
     }
 }

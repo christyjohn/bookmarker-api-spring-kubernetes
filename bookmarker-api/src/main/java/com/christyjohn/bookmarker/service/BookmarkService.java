@@ -3,6 +3,7 @@ package com.christyjohn.bookmarker.service;
 import com.christyjohn.bookmarker.dto.BookMarkViewModel;
 import com.christyjohn.bookmarker.dto.BookmarkDTO;
 import com.christyjohn.bookmarker.dto.BookmarksDTO;
+import com.christyjohn.bookmarker.dto.CreateBookmarkRequest;
 import com.christyjohn.bookmarker.entity.Bookmark;
 import com.christyjohn.bookmarker.mapper.BookmarkMapper;
 import com.christyjohn.bookmarker.repository.BookmarkRepository;
@@ -16,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.awt.print.Book;
+import java.time.Instant;
 import java.util.List;
 
 @Service
@@ -45,5 +47,11 @@ public class BookmarkService {
         //Page<BookMarkViewModel> bookmarkVMPage = repository.findByTitleContainsIgnoreCase(query, pageable);
         return new BookmarksDTO(bookmarkPage);
         //return new BookMarkViewModel(bookmarkVMPage);
+    }
+
+    public BookmarkDTO createBookmark(CreateBookmarkRequest request) {
+        Bookmark bookmark = new Bookmark(null, request.getTitle(), request.getUrl(), Instant.now());
+        Bookmark savedBookmark = repository.save(bookmark);
+        return bookmarkMapper.toDTO(savedBookmark);
     }
 }
