@@ -1,16 +1,16 @@
-import type { NextConfig } from "next";
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true,
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  redirects() {
+  async redirects() {
     return [
       {
-        source: '/',
-        destination: '/bookmarks',
+        source: "/",
+        destination: "/bookmarks",
         permanent: true,
       },
-    ]
+    ];
   },
 };
 
-export default nextConfig;
+module.exports = nextConfig;

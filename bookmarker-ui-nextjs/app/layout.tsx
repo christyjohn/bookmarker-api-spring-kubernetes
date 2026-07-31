@@ -1,42 +1,23 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "bootstrap/dist/css/bootstrap.min.css";
-import BootstrapClient from "./bootstrap";
 import "./globals.css";
 
-import NavBar from "@/components/NavBar"
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import type { Metadata } from "next";
+import NavBar from "@/components/NavBar";
 
 export const metadata: Metadata = {
-  title: "Bookmarker App by Christy",
-  description: "A book Marker App with NextJs for UI and Spring Boot for backend",
+  title: "Bookmarks",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <BootstrapClient />
-        
+    <html lang="en">
+      <body>
         <NavBar />
-        
-        <main>
+        <main className="container mt-3">
           {children}
         </main>
       </body>
